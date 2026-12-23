@@ -20,6 +20,8 @@ export function noise(x, y, per = 0, s = 0) {
 export function fbm(x, y, o = 5, per = 0, s = 0) { let v = 0, a = .5, n = 0; for (let i = 0; i < o; i++) { v += a * noise(x, y, per, s + i); n += a; a *= .5; x *= 2; y *= 2; per *= 2; } return v / n; }
 
 export const QUALITY = {
+  // Used by itself on phones whose graphics memory ran out once.
+  lite: { pr: 1, shadow: 512, shadowR: 26, post: false, ao: false, msaa: 0, lite: true, treeNear: 22, treeFar: 280, under: 11, underD: .3, texN: 256, leafN: 512, rain: 500, mist: 5, env: false, farTrees: 2200 },
   low: { pr: 1.35, shadow: 1024, shadowR: 32, post: false, ao: false, msaa: 0, treeNear: 30, treeFar: 430, under: 15, underD: .45, texN: 256, leafN: 1024, rain: 900, mist: 8, env: false, farTrees: 5000 },
   medium: { pr: 1, shadow: 2048, shadowR: 42, post: true, ao: false, msaa: 4, treeNear: 48, treeFar: 420, under: 24, underD: .8, texN: 512, leafN: 2048, rain: 2200, mist: 18, env: true, farTrees: 12000 },
   high: { pr: 1.5, shadow: 4096, shadowR: 55, post: true, ao: true, msaa: 4, treeNear: 70, treeFar: 600, under: 34, underD: 1, texN: 512, leafN: 2048, rain: 4000, mist: 28, env: true, farTrees: 22000 },
