@@ -4,7 +4,7 @@
 
 A 3D browser game: walk with Punchirala, a farmer of Gilimale in the year 1600, through forest, river and storm to the footprint at the summit of Sri Pada.
 
-**Play:** https://pasindugames.github.io/sripada1600/
+**Play:** https://pasi-lk.github.io/sripada1600/
 
 Works on phones and computers. No download, no account.
 
