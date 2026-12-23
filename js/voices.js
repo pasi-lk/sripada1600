@@ -1,0 +1,6 @@
+// Recorded files (made with ElevenLabs) and the second at which each subtitle line starts.
+import { VO } from './content.js';
+for (const k of ["intro", "ending", "gili", "pala", "nili", "seetha", "indi", "dharma", "gettam", "hera", "amba", "andi", "maha", "ahas", "summit", "eleph", "leop", "dawn"]) VO[k] = 'audio/' + k + '.mp3';
+for (const k of ["guru1", "guru2", "guru3", "old1", "andi1", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "cook1", "well1", "pil2", "thirst", "thirst2", "torch1", "sling1", "farm1", "lost1", "pil1", "lost2", "pil3", "pil4", "monk1", "c17", "c18", "c19", "c20", "ch1", "ch2", "ch3", "ach1", "ach2", "sadu"]) VO['t_' + k] = 'audio/t_' + k + '.mp3';
+VO.hoo = 'audio/hoo.mp3';
+export const TIMES = {"intro": [0, 9.44, 17.47, 25.87], "ending": [0, 6.59, 12.91], "gili": [0.0, 6.48, 14.38], "pala": [0.0, 4.4, 11.92], "nili": [0.0, 5.28, 11.76], "seetha": [0.0, 7.18, 12.96, 19.71], "indi": [0.0, 10.21, 16.27], "dharma": [0.0, 4.88, 12.62], "gettam": [0, 4.59, 9.39], "hera": [0.0, 5.25, 11.01], "amba": [0, 8.03, 13.15, 23.79, 32.19], "andi": [0, 2.67, 12.67], "maha": [0, 7.71, 15.12, 19.95], "ahas": [0.0, 5.28, 11.5], "summit": [0, 4.83, 15.79, 23.47]};

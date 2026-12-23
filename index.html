@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<title>සිරිපාදේ 1600 · Sri Pada 1600</title>
+<meta name="description" content="1600 දී සිරිපාදේ නැග්ගේ කොහොමද? පුංචිරාල එක්ක කැලේ, අලි, වැස්ස සහ යකඩ දම්වැල් පහු කරලා, ඉර පායන්න කලින් මුදුනට යන්න.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="සිරිපාදේ 1600 – ශුද්ධ ගමන">
+<meta property="og:description" content="1600 දී සිරිපාදේ නැග්ගේ කොහොමද? පුංචිරාල එක්ක කැලේ, අලි, වැස්ස සහ යකඩ දම්වැල් පහු කරලා, ඉර පායන්න කලින් මුදුනට යන්න.">
+<meta property="og:url" content="https://pasindugames.github.io/sripada1600/">
+<meta property="og:image" content="https://pasindugames.github.io/sripada1600/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0905">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&display=swap">
+<style>
+/* Palm-leaf manuscript: tan leaf, lamp-black ink, vermilion from temple painting. One night-lit palette for both themes. */
+:root{color-scheme:dark;--leaf:#c8a466;--leaf2:#dcc08a;--ink:#24140a;--ink2:#5b3a1c;--ver:#a32c14;--cream:#f4e6c6;--lamp:#ffb648;--ss:1}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0c0905;color:var(--cream);overflow:hidden;font:17px/1.5 "Abhaya Libre","Noto Serif Sinhala","Iskoola Pota",Georgia,serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+[hidden]{display:none!important}.en{opacity:.8;font-size:.86em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Game view"></canvas>
+
+<style>
+#load{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 90% at 50% 100%,#5a2a10 0,#23120a 45%,#0c0905 100%);display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;transition:opacity 1.2s}
+#load h1{margin:0;font-size:clamp(34px,7vw,52px);line-height:1.05;font-weight:700}#load p{margin:10px 0 26px;max-width:30em}
+#bar{width:min(320px,70vw);height:4px;background:#ffffff22}#bar i{display:block;height:100%;width:0;background:var(--lamp);transition:width .3s}#lt{font-size:15px;margin-top:12px;min-height:1.6em}
+</style>
+<div id="load"><h1>සිරිපාදේ 1600</h1><p>කන්ද, කැලේ සහ ගම හැදෙනවා. තත්පර 10–30ක් විතර යයි.<br><span class="en">Raising the mountain, the forest and the village. This takes about 10 to 30 seconds.</span></p><div id="bar"><i></i></div><div id="lt" role="status"></div></div>
+
+<style>
+#menu{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5vw,64px);background:linear-gradient(0deg,#0b0703e0 0,#0b070377 38%,transparent 68%)}
+#menu h1{margin:0;font-size:clamp(44px,9vw,92px);line-height:.98;font-weight:700;text-shadow:0 2px 30px #000a}#menu .sub{margin:8px 0 22px;font-size:clamp(17px,2.4vw,22px);max-width:34em;text-shadow:0 1px 8px #000}
+.row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}.big{background:var(--ver);color:#fff3dc;padding:11px 26px;min-height:50px;font-size:20px;font-weight:600;border-radius:3px}.big:hover{background:#c23a1c}.lnk{padding:10px 14px;min-height:46px;border-bottom:1px solid #f4e6c655;text-shadow:0 1px 6px #000}.lnk:hover{border-color:var(--lamp);color:var(--lamp)}
+</style>
+<section id="menu" hidden><h1 data-t="_title">සිරිපාදේ 1600</h1><p class="sub"><span id="msub"></span></p><div class="row"><button class="big" id="bCont" data-t="cont" hidden></button><button class="big" id="bStart" data-t="start"></button><button class="lnk" data-p="settings" data-t="settings"></button><button class="lnk" data-p="how" data-t="how"></button><button class="lnk" data-p="journal" data-t="journal"></button><button class="lnk" data-p="sources" data-t="sources"></button></div></section>
+
+<style>
+#hud{position:fixed;inset:0;z-index:10;pointer-events:none;text-shadow:0 1px 5px #000c,0 0 2px #000}
+#rad{position:absolute;left:clamp(10px,2vw,24px);top:clamp(10px,2vw,22px);width:140px;text-align:center}#mini{width:140px;height:140px;display:block}#nav{margin:4px -6px 0;font-size:16px;line-height:1.2;color:#ffd48a;font-weight:600;font-variant-numeric:tabular-nums}
+#chk{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font-size:16px}#chk i{font-style:normal}#chk .ok{color:#a9dd8b}
+#tgt{position:absolute;left:0;top:0;width:92px;text-align:center;font-size:15px;font-weight:600;line-height:1.2}#tgt small{display:block;white-space:nowrap;font-size:14px;margin:3px -60px 0}#tgt div{height:7px;background:#0009;border-radius:4px;margin-top:3px;overflow:hidden}#tgt i{display:block;height:100%;width:0;background:var(--lamp);transition:width .2s}
+#obj{position:absolute;left:calc(clamp(10px,2vw,24px) + 156px);top:clamp(12px,2.4vw,26px);max-width:min(400px,46vw);padding-left:14px;border-left:2px solid var(--lamp);line-height:1.3}#obj b{font-weight:600;font-size:19px;display:block}
+#vit{position:absolute;left:clamp(14px,2.4vw,30px);bottom:clamp(14px,2.4vw,28px);display:flex;gap:9px}
+.v{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--k,var(--cream)) calc(var(--p)*1%),#0008 0);transition:opacity .6s;opacity:.62;position:relative}.v::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#1b110ae6}.v svg{position:relative;width:21px;height:21px;fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.v.low{opacity:1;--k:#ff5a34;animation:pu 1.1s infinite alternate}@keyframes pu{to{transform:scale(1.09)}}
+#act{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);background:#1b110ad9;padding:7px 18px 7px 9px;border-radius:26px;display:flex;gap:10px;align-items:center;white-space:nowrap;pointer-events:auto;min-height:46px}#act kbd{font:600 16px/28px inherit;width:28px;height:28px;text-align:center;border-radius:50%;background:var(--lamp);color:var(--ink);text-shadow:none}
+#msg{position:absolute;left:50%;top:18%;transform:translateX(-50%);text-align:center;width:min(560px,86vw);font-size:20px;transition:opacity .5s;opacity:0;line-height:1.35}
+#sub{position:absolute;left:50%;bottom:clamp(74px,11vh,110px);transform:translateX(-50%);text-align:center;width:min(820px,92vw);font-size:calc(23px*var(--ss));line-height:1.4;text-wrap:balance}#sub span{display:table;margin:0 auto;padding:1px 14px;background:#0b07038c;border-radius:3px}#sub .en{font-size:.76em;opacity:.92;margin-top:3px}#sub.amb{font-size:calc(19px*var(--ss))}.touch #sub.amb{bottom:auto;top:200px;font-size:calc(17px*var(--ss));width:min(560px,94vw)}
+#tl{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);text-align:center;width:92vw;opacity:0;transition:opacity 1.2s}#tl b{display:block;font-weight:700;font-size:clamp(40px,8vw,82px);line-height:1.05}#tl i{font-style:normal;font-size:clamp(18px,2.6vw,25px);display:block;margin-top:6px}#tl em{font-style:normal;display:inline-block;margin-top:12px;padding:3px 14px;background:var(--ver);color:#fff3dc;font-size:16px;text-shadow:none}
+.lb{position:absolute;left:0;right:0;height:0;background:#000;transition:height .9s}#lb1{top:0}#lb2{bottom:0}.cine .lb{height:9vh}.cine :is(#obj,#vit,#act,#tch,#tb,#rad,#tgt),.talking :is(#obj,#vit,#act,#tch,#tb,#rad,#tgt){opacity:0;visibility:hidden;pointer-events:none!important}.talking #sub{pointer-events:auto;bottom:max(26px,env(safe-area-inset-bottom))}
+.v.tap{pointer-events:auto;cursor:pointer}.v u{position:absolute;right:-5px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--cream);color:var(--ink);font:700 14px/20px inherit;text-align:center;text-decoration:none;text-shadow:none}
+#nee{position:absolute;left:clamp(14px,2.4vw,30px);bottom:84px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}#nee button{pointer-events:auto;display:flex;gap:9px;align-items:center;min-height:48px;padding:6px 18px 6px 12px;border-radius:24px;background:#a35a14ee;font-weight:600;font-size:18px;white-space:nowrap}#nee .ur{animation:pu .7s infinite alternate;box-shadow:0 0 0 3px #ff5a34}#nee #bd{background:#27596bee}#nee svg{width:24px;height:24px;fill:none;stroke:var(--cream);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}kbd{font:600 15px/24px inherit}#nee kbd,.cb kbd{min-width:24px;padding:0 6px;border-radius:5px;background:#0006;text-align:center}.touch #nee{bottom:216px}.touch #nee kbd,.touch .cb kbd{display:none}
+#chn{display:none;position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,94vw);text-align:center}.chain:not(.cine):not(.talking) #chn{display:block}#cht{font-size:23px;font-weight:700;margin-bottom:8px}.gb{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center;font-size:15px;margin:5px 4px}.gb div{height:12px;border-radius:6px;background:#0009;overflow:hidden}.gb i{display:block;height:100%;background:var(--lamp)}#prg i{background:var(--cream)}#prg div{height:6px}#grip.low i{background:#ff5a34}
+.cb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}.cb button{pointer-events:auto;height:104px;border-radius:14px;background:#1b110ad9;border:2px solid #f4e6c655;font-size:19px;font-weight:600;line-height:1.25;touch-action:none;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center}.cb .on{border-color:var(--lamp);background:#7a4a12}.cb #ch.on{background:var(--ver)}.cb button:active,.cb .dn{background:var(--lamp)!important;color:var(--ink);text-shadow:none}
+.chain :is(#tch,#act,#vit,#nee,#tgt){display:none!important}.cine #nee,.talking #nee{display:none}
+#skip{position:absolute;right:20px;bottom:calc(9vh + 14px);pointer-events:auto;padding:8px 18px;min-height:44px;background:#1b110acc;border-radius:22px}
+#tb{position:absolute;right:clamp(10px,2vw,24px);top:clamp(10px,2vw,22px);display:flex;gap:8px;pointer-events:auto}#tb button{width:46px;height:46px;border-radius:50%;background:#1b110ab8;display:grid;place-items:center}#tb svg{width:23px;height:23px;fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}#tb button:hover{background:var(--ver)}
+#tch button{position:absolute;pointer-events:auto;border-radius:50%;background:#1b110a99;border:1px solid #f4e6c655;width:62px;height:62px;font-size:14px;line-height:1.1}#tch button.on{background:var(--ver)}#tch #ta{width:84px;height:84px;background:#a32c14d9;border-color:#ffb648aa;display:grid;place-content:center;justify-items:center}#ta svg{width:32px;height:32px;fill:none;stroke:var(--cream);stroke-width:1.7;stroke-linecap:round}#ta b{font-size:17px;line-height:1}#th.wait{opacity:.4}#joy{position:absolute;left:22px;bottom:82px;width:124px;height:124px;border-radius:50%;border:1px solid #f4e6c655;background:#1b110a55;pointer-events:auto}#joy i{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:#f4e6c6aa}
+@media(max-width:640px){#rad,#mini{width:122px}#mini{height:122px}#obj{left:146px;top:64px;max-width:calc(100vw - 158px)}#chk{font-size:15px}#msg{top:39%}#vit{gap:5px}.v{width:36px;height:36px}#obj b{font-size:17px}#msg{font-size:18px}#sub{font-size:calc(19px*var(--ss))}#act{bottom:316px}#tb button{width:44px;height:44px}}
+@media(max-height:480px){#rad,#mini{width:112px}#mini{height:112px}#obj{left:142px}.touch #sub.amb{top:auto;bottom:18px;width:46vw}.touch #vit{left:50%;transform:translateX(-50%);bottom:auto;top:8px;gap:4px}.touch .v{width:32px;height:32px}.touch #obj{top:52px}#act{bottom:26%}.touch #joy{bottom:24px}.touch #nee{bottom:156px}.cb button{height:66px}#cht{font-size:19px;margin-bottom:2px}.cb{margin-top:6px}.touch #tch button{margin-bottom:-52px}#msg{top:34%;width:46vw}}
+</style>
+<div id="hud" hidden><div class="lb" id="lb1"></div><div class="lb" id="lb2"></div>
+<div id="rad"><canvas id="mini" width="280" height="280" aria-label="Small map"></canvas><div id="nav"></div></div><div id="tgt" hidden><span></span><div><i></i></div><small></small></div>
+<div id="obj" aria-live="polite"><b></b><span class="en"></span><div id="chk"></div></div>
+<div id="tb"><button data-p="map" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button><button data-p="journal" aria-label="Journal"><svg viewBox="0 0 24 24"><path d="M3 8h18v8H3zM6 8v8M18 8v8M9 11h6M9 13.5h4"/></svg></button><button data-p="inv" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M6 9c-2 3-3 11 1 11h10c4 0 3-8 1-11zM8 9c0-6 8-6 8 0"/></svg></button><button data-p="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+<div id="vit"></div><div id="nee"><button id="be" hidden><kbd>1</kbd><svg viewBox="0 0 24 24"><path d="M4 11h16c0 5-3 8-8 8s-8-3-8-8zM8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg><span></span></button><button id="bd" hidden><kbd>2</kbd><svg viewBox="0 0 24 24"><path d="M12 4c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span></span></button></div>
+<div id="chn"><div id="cht" aria-live="polite"></div><div class="gb" id="grip"><span>අල්ල</span><div><i></i></div></div><div class="gb" id="prg"><span>නැග්ම</span><div><i></i></div></div><div class="cb"><button id="cl"><kbd>A</kbd>වම් අත</button><button id="ch"><kbd>Space</kbd>තදින්<br>අල්ලගන්න</button><button id="cr"><kbd>D</kbd>දකුණු අත</button></div></div><button id="act" hidden><kbd aria-hidden="true">E</kbd><span></span></button><div id="msg" role="status"></div><div id="tl"><b></b><i></i><em></em></div><div id="sub" aria-live="polite"></div><button id="skip" hidden data-t="skip"></button>
+<div id="tch" hidden><div id="joy"><i></i></div><button id="ta" style="right:16px;bottom:80px" aria-label="Sling" hidden><svg viewBox="0 0 24 24"><path d="M4 20C6 10 10 6 15 6M5 21C9 14 12 11 17 10"/><circle cx="17.5" cy="7" r="2.8"/></svg><b></b></button><button id="th" style="right:24px;bottom:174px" aria-label="Shout"></button><button id="tj" style="right:108px;bottom:70px" aria-label="Jump">පනින්න</button><button id="tr" style="right:104px;bottom:140px" aria-label="Run">දුවන්න</button><button id="tt" style="right:24px;bottom:244px" aria-label="Torch">පන්දම</button><button id="ts" style="right:96px;bottom:212px" aria-label="Rest">විවේක</button></div></div>
+
+<style>
+#pan{position:fixed;inset:0;z-index:30;background:#0b0703b8;display:grid;place-items:center;padding:clamp(8px,2vw,24px)}
+#leaf{position:relative;width:min(1040px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;color:var(--ink);background:repeating-linear-gradient(91deg,#0000 0 7px,#7a4e1c12 7px 8px),repeating-linear-gradient(89.6deg,#0000 0 23px,#fff2c912 23px 25px),linear-gradient(90deg,#a97f43,#d2ae70 7%,#dcbb80 50%,#cfa968 93%,#a0763b);padding:clamp(18px,3.4vw,38px) clamp(20px,5.5vw,64px);border-radius:5px;box-shadow:0 20px 70px #000}
+#leaf::before,#leaf::after{content:"";position:sticky;float:left;top:48%;width:0;height:0}
+#leaf h2{margin:0 0 4px;font-size:clamp(28px,4.6vw,42px);line-height:1.08;font-weight:700}#leaf h3{margin:20px 0 4px;font-size:21px;font-weight:700}#leaf p{margin:5px 0;max-width:62ch}#leaf .en{color:#4a2f16;opacity:1}#leaf a{color:#7d1f0c}
+#x{position:sticky;float:right;top:0;width:46px;height:46px;margin:-10px -14px 0 0;font-size:30px;line-height:1;border-radius:50%;background:#d2ae70}#x:hover{background:var(--ver);color:#fff}
+.jn{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-top:14px}.jl{display:flex;flex-direction:column}.jl button{text-align:left;padding:9px 8px;min-height:44px;border-bottom:1px solid #6b431c44;line-height:1.2}.jl button.on{background:#6b431c;color:var(--cream)}.jl button:disabled{opacity:.42;cursor:default}
+.jn img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:sepia(.75) contrast(1.05);border:1px solid #6b431c}.cap{font-size:14px;color:#4a2f16;margin:4px 0 10px!important}
+.ev{display:grid;grid-template-columns:minmax(0,168px) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid #6b431c44}.ev b{font-weight:700;line-height:1.2}.ev b small{display:block;font-weight:500;font-size:14px}.eA b{color:#14492e}.eB b{color:#7a4300}.eC b{color:#8a1c0c}.eD b{color:#3a3560}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 20px;align-items:center;margin-top:16px;max-width:680px}.set input[type=range]{width:100%;height:44px;accent-color:var(--ver)}.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{padding:8px 16px;min-height:44px;border:1px solid #6b431c;border-radius:3px}.seg button.on{background:#6b431c;color:var(--cream)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.act button{padding:10px 22px;min-height:48px;background:#6b431c;color:var(--cream);border-radius:3px;font-size:18px}.act button:hover{background:var(--ver)}.act button:disabled{opacity:.4}
+.it{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:4px 26px;margin-top:14px}.it>div{border-bottom:1px solid #6b431c55;padding:10px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}.it b{font-size:26px;font-weight:700}.it button{padding:6px 14px;min-height:44px;border:1px solid #6b431c;border-radius:3px}
+#mapc{width:100%;height:auto;display:block;margin-top:8px}.ks{columns:2 280px;margin-top:12px}.ks div{break-inside:avoid;padding:6px 0;border-bottom:1px solid #6b431c44}.ks b{display:inline-block;min-width:7.5em}
+@media(max-width:640px){.jn,.ev,.set{grid-template-columns:minmax(0,1fr)}.jl{flex-direction:row;overflow-x:auto;touch-action:pan-x}.jl button{flex:none;border:0}}
+</style>
+<div id="pan" hidden role="dialog" aria-modal="true"><div id="leaf"></div></div>
+<style>#fade{position:fixed;inset:0;z-index:15;background:#000;opacity:0;pointer-events:none;transition:opacity .9s;display:grid;place-content:center;text-align:center;padding:20px}#fade.on{opacity:1}#fade p{font-size:clamp(22px,3.6vw,32px);margin:0;max-width:26em}</style>
+<div id="fade"><p></p></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js"}}</script>
+<script>addEventListener('error',function(e){var l=document.getElementById('lt');if(l&&document.getElementById('load').style.opacity!=='0')l.textContent='Error: '+(e.message||'a game file did not load. Check the connection and reload.')},true)</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
