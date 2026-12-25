@@ -47,7 +47,8 @@ const seg = (s, x, z) => { let b = 1e9, bt = 0; for (let i = 0; i < s.line.lengt
 const H = new Float32Array(NX * NZ), wear = new Float32Array(NX * NZ);
 export const sAt = (s, t) => { const i = Math.min(Math.floor(t), s.line.length - 2), f = t - i, a = s.line[i], b = s.line[i + 1]; return { y: lerp(a.y, b.y, f), x: lerp(a.x, b.x, f), z: lerp(a.z, b.z, f), dx: b.x - a.x, dz: b.z - a.z, slope: (a.y - b.y) / 2 }; };
 
-export function buildHeights() {
+export const grid = { H, wear };
+export function buildHeights(baked) {
   // path profile: smoothed base height, never dropping sharply
   const raw = path.map(p => base(p.x, p.z)); let a = raw.slice();
   for (let k = 0; k < 3; k++) { const o = a.slice(); for (let i = 0; i <= PL; i++) { let s = 0, n = 0; for (let j = -7; j <= 7; j++) { const q = clamp(i + j, 0, PL); s += o[q]; n++; } a[i] = s / n; } }
@@ -64,6 +65,7 @@ export function buildHeights() {
     if (s.id === 'river') for (let i = 0; i < ci - 21; i++) b[i] += 8.5;                 // waterfall upstream
     s.line.forEach((p, i) => p.y = b[i]);
   }
+  if (baked) { H.set(baked.H); wear.set(baked.wear); return; }
   for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
     const x = X0 + i * STEP, z = Z0 - j * STEP; let h = base(x, z); const q = nearest(x, z, 3), k = j * NX + i;
     if (q.i >= 0) {
@@ -92,12 +94,12 @@ export function terrainMeshes(T, scene) {
   const mat = M({ roughness: 1 }, { key: 'terrain', uniforms: un,
     vPars: 'attribute vec2 aS; varying vec2 vS; varying vec3 vN2; varying vec3 vP2;', v: 'vS = aS; vN2 = normal; vP2 = position;',
     fPars: `varying vec2 vS; varying vec3 vN2; varying vec3 vP2; uniform sampler2D tL,tS,tR,tG,nL,nS,nR,nG; vec3 gN; float gR;
-      vec4 two(sampler2D t, vec2 p, float m){ return mix(texture2D(t,p), texture2D(t,p.yx*.37+.31), m); }`,
+      vec4 two(sampler2D t, vec2 p, float m){ ${T.low ? 'return texture2D(t,p);' : 'return mix(texture2D(t,p), texture2D(t,p.yx*.37+.31), m);'} }`,
     f: `{ vec2 p = vP2.xz; vec3 N = normalize(vN2); vec4 nz = texture2D(uNoise, p*.012), nf = texture2D(uNoise, p*.11);
       float mx = smoothstep(.35,.65,nz.g);
       vec3 aw = pow(abs(N), vec3(4.)); aw /= aw.x+aw.y+aw.z; float rs = .16;
       vec3 rk = texture2D(tR,vP2.zy*rs).rgb*aw.x + two(tR,p*rs,mx*.5).rgb*aw.y + texture2D(tR,vP2.xy*rs).rgb*aw.z;
-      vec3 rn = texture2D(nR,vP2.zy*rs).xyz*aw.x + texture2D(nR,p*rs).xyz*aw.y + texture2D(nR,vP2.xy*rs).xyz*aw.z;
+      vec3 rn = ${T.low ? 'texture2D(nR,aw.y>.5?p*rs:aw.x>aw.z?vP2.zy*rs:vP2.xy*rs).xyz' : 'texture2D(nR,vP2.zy*rs).xyz*aw.x + texture2D(nR,p*rs).xyz*aw.y + texture2D(nR,vP2.xy*rs).xyz*aw.z'};
       vec3 li = two(tL,p*.42,mx*.6).rgb, ln = texture2D(nL,p*.42).xyz; vec3 so = two(tS,p*.3,mx*.5).rgb, sn = texture2D(nS,p*.3).xyz; vec3 gr = two(tG,p*.4,mx*.5).rgb, gn = texture2D(nG,p*.4).xyz;
       float hiR=smoothstep(110.,190.,vP2.y); float pt=texture2D(uNoise,vec2((vP2.x+vP2.z*.6)*.009,vP2.y*.017)).r*.62+texture2D(uNoise,vP2.xz*.021).g*.38; float bare=hiR*smoothstep(.535,.60,pt)*smoothstep(.90,.74,N.y); float wR = max(bare, smoothstep(mix(.80,.50,hiR),mix(.62,.26,hiR),N.y + (nf.r-.5)*.25 + (rn.z-.5)*.12)), wS = smoothstep(.25,.75,vS.x + (nf.g-.5)*.5 + (sn.z-ln.z)*.3), wG = smoothstep(.35,.7,vS.y + (nz.r-.5)*.5 + (nf.b-.5)*.35 + (gn.z-ln.z)*.3);
       vec3 c = mix(li, gr, wG); vec3 n = mix(ln, gn, wG); c = mix(c, so*mix(vec3(1.),vec3(1.5,1.4,1.2),hiR), wS); n = mix(n, sn, wS);
@@ -116,10 +118,10 @@ export function terrainMeshes(T, scene) {
     for (let j = 0; j <= h; j++) for (let i = 0; i <= w; i++, q++) { const gi = cx + i, gj = cz + j, x = X0 + gi * STEP, z = Z0 - gj * STEP, y = H[gj * NX + gi]; P.set([x, y, z], q * 3); normalAt(x, z, v, 2); N.set([v.x, v.y, v.z], q * 3); const vg = smooth(75, 30, Math.hypot(x, z - 42)), hi = smooth(150, 230, y); S.set([wear[gj * NX + gi], Math.max(vg * .95, hi * .62, .22)], q * 2); }
     q = 0; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const a = j * (w + 1) + i, b = a + 1, c = a + w + 1, d = c + 1; I.set([a, b, c, b, d, c], q); q += 6; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('aS', new THREE.BufferAttribute(S, 2)); g.setIndex(new THREE.BufferAttribute(I, 1));
-    const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.castShadow = true; grp.add(m);
+    const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.castShadow = !T.low; grp.add(m);
   }
   // distant mountains
-  const R = 88, g = new THREE.PlaneGeometry(9000, 9000, 230, 230); g.rotateX(-Math.PI / 2); const pa = g.attributes.position;
+  const R = 88, g = new THREE.PlaneGeometry(9000, 9000, T.low ? 150 : 230, T.low ? 150 : 230); g.rotateX(-Math.PI / 2); const pa = g.attributes.position;
   for (let i = 0; i < pa.count; i++) { let x = pa.getX(i), z = pa.getZ(i) - 480; pa.setZ(i, z); pa.setY(i, farH(x, z)); }
   g.computeVertexNormals();
   const fm = M({ roughness: 1 }, { key: 'far', vPars: 'varying vec3 vP2; varying vec3 vN2;', v: 'vP2=position; vN2=normal;', fPars: 'varying vec3 vP2; varying vec3 vN2;', f: `{ vec4 a=texture2D(uNoise,vP2.xz*.0011), b=texture2D(uNoise,vP2.xz*.013); vec3 c=mix(vec3(.035,.065,.022),vec3(.10,.135,.05),a.g*.5+b.r*.5); c*=.6+b.b*.7; c=mix(c,vec3(.2,.19,.16),smoothstep(.74,.6,vN2.y+b.g*.12)); diffuseColor.rgb=c; }` });

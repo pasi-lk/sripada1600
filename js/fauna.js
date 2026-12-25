@@ -20,7 +20,7 @@ export function makeFauna(scene, props, audio, game) {
   function update(dt, P) { // P: player {pos, speed, torch, yaw, still, busy}
     tension = 0; const px = P.pos.x, pz = P.pos.z;
     for (const c of L) {
-      const d = Math.hypot(c.x - px, c.z - pz); if (c.gone || d > 95) { c.a.root.visible = false; continue; } c.a.root.visible = true; c.t += dt; c.m = Math.max(0, c.m - dt); const w = c.want; const run = P.run, busy = P.busy;
+      const d = Math.hypot(c.x - px, c.z - pz); if (c.gone || d > 95) { c.a.root.visible = false; continue; } c.a.root.visible = true; c.a.far?.(c.kind === 'elephant' || c.kind === 'buffalo' ? d * .6 : d); c.t += dt; c.m = Math.max(0, c.m - dt); const w = c.want; const run = P.run, busy = P.busy;
       if (c.id === 'elephant') {
         w.ear = 0; w.trunk = 0; w.neck = 0; w.look = 0;
         if (c.st === 'feed') { c.sp = damp(c.sp, 0, 3, dt); w.trunk = Math.max(0, Math.sin(c.t * .6)) * .9; w.head = .1; if (d < 34 && !busy) { c.st = 'alert'; c.aggro = .15; c.calm = 0; audio.S.rumble(); game.event('eleph'); } }
