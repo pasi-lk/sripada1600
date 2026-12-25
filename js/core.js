@@ -148,3 +148,11 @@ export const store = {
   set(k, v) { try { localStorage.setItem('sripada1600.' + k, JSON.stringify(v)); return true; } catch { return false; } },
   del(k) { try { localStorage.removeItem('sripada1600.' + k); } catch { } },
 };
+
+// Large files come from a free CDN copy of this repository (window.__cdn, set by the published page); if it fails they come from the game's own site.
+export async function getFile(path, wait = 8000) {
+  const cdn = window.__cdn;
+  if (cdn) { const c = new AbortController(), t = setTimeout(() => c.abort(), wait); try { const r = await fetch(cdn + path, { signal: c.signal }); clearTimeout(t); if (r.ok) return await r.arrayBuffer(); } catch { } finally { clearTimeout(t); } window.__cdn = ''; }
+  const r = await fetch(path); if (!r.ok) throw new Error(path + ' ' + r.status); return r.arrayBuffer();
+}
+window.__js = true;

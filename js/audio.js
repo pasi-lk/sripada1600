@@ -1,8 +1,8 @@
 // Everything here is synthesised live, apart from optional recorded files listed in voices.js.
-import { clamp, lerp, damp } from './core.js';
+import { clamp, lerp, damp, getFile } from './core.js';
 import { VO } from './content.js';
 export function makeAudio(set) {
-  let ac, master, mus, sfx, amb, vo, rev, noiseB, brownB, ready = false; const L = {}, bufs = {};
+  let ac, master, mus, sfx, amb, vo, rev, noiseB, brownB, ready = false; const L = {}, bufs = {}, files = {}; const KEEP = ['hoo', 'eleph', 'leop']; // short sounds that must play at once stay decoded; voices are decoded when spoken
   const g = (v, to) => { const n = ac.createGain(); n.gain.value = v; n.connect(to); return n; };
   const env = (p, t, a, d, v) => { p.setValueAtTime(.0001, t); p.exponentialRampToValueAtTime(Math.max(v, .0002), t + a); p.exponentialRampToValueAtTime(.0001, t + a + d); };
   function init() {
@@ -16,9 +16,12 @@ export function makeAudio(set) {
     const ins = (f, am, det) => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; const m = ac.createGain(); m.gain.value = .5; const l = ac.createOscillator(); l.type = 'square'; l.frequency.value = am; const lg = ac.createGain(); lg.gain.value = .5; l.connect(lg).connect(m.gain); const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f * 1.02; bp.Q.value = 9; const v = g(0, amb); o.connect(bp).connect(m).connect(v); o.start(); l.start(); return v; }; L.cic = ins(5200, 43); L.cic2 = ins(4350, 31); L.crk = ins(3900, 14); L.crk2 = ins(2850, 7.3);
     // drone for music
     L.dr = [110, 164.8, 220, 110.4].map((f, i) => { const o = ac.createOscillator(); o.type = i === 3 ? 'triangle' : 'sawtooth'; o.frequency.value = f; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 330 + i * 60; const v = g(0, mus); o.connect(lp).connect(v); o.start(); return { o, v, lp }; });
-    ready = true; for (const k in VO) load(k); nextNote = ac.currentTime + 1;
+    ready = true; fill(); nextNote = ac.currentTime + 1;
   }
-  async function load(k) { if (bufs[k] || !VO[k]) return bufs[k]; try { const r = await fetch(VO[k]); if (!r.ok) return; bufs[k] = await ac.decodeAudioData(await r.arrayBuffer()); } catch { } return bufs[k]; }
+  const file = k => files[k] ||= getFile(VO[k], 4000).catch(() => { delete files[k]; });
+  async function load(k) { if (bufs[k] || !VO[k]) return bufs[k]; try { const d = await file(k); if (!d) return; const b = await ac.decodeAudioData(d.slice(0)); if (KEEP.includes(k)) bufs[k] = b; return b; } catch { } }
+  // Fetch the rest quietly, one at a time, in the order of the journey.
+  async function fill() { await Promise.all(['intro', 't_guru1', ...KEEP].map(k => KEEP.includes(k) ? load(k) : file(k))); const rest = Object.keys(VO).filter(k => k !== 'dawn' && k !== 'ending'), first = rest.filter(k => /^t_(guru|old|c\d$|cook|well|pil|torch|sling|farm)/.test(k)); for (const k of [...new Set([...first, ...rest, 'ending', 'dawn'])]) { if (files[k]) continue; await new Promise(r => setTimeout(r, 2500)); if (document.hidden) await new Promise(r => document.addEventListener('visibilitychange', r, { once: true })); await file(k); } }
   const pan = (p, to) => { if (!ac.createStereoPanner) return to; const n = ac.createStereoPanner(); n.pan.value = clamp(p, -1, 1); n.connect(to); return n; };
   const burst = (t, d, f, q, v, type = 'bandpass', to = sfx, a = .004) => { const s = ac.createBufferSource(); s.buffer = noiseB; const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const n = g(0, to); env(n.gain, t, a, d, v); s.connect(fl).connect(n); s.start(t, Math.random() * 2, d + a + .1); return fl; };
   const tone = (t, f0, f1, a, d, v, type = 'sine', to = sfx) => { const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + a + d); const n = g(0, to); env(n.gain, t, a, d, v); o.connect(n); o.start(t); o.stop(t + a + d + .1); return o; };

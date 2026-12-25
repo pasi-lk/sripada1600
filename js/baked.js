@@ -1,12 +1,12 @@
 // Reads world.bin (made by bake.mjs): the ground heights and the 13 bodies. Returns null if it cannot be read; the game then works them out itself.
 import * as THREE from 'three';
-const url = new URL('../world.bin?v=1', import.meta.url);
+import { getFile } from './core.js';
 async function read() {
   if (typeof DecompressionStream === 'undefined') return null;
-  const c = new AbortController(), t = setTimeout(() => c.abort(), 25000);
+  let t; const late = new Promise((_, no) => { t = setTimeout(() => no(new Error('too slow')), 30000); });
   try {
-    const r = await fetch(url, { signal: c.signal }); if (!r.ok) return null;
-    const b = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new Uint32Array(b, 0, 1)[0], h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n;
+    const z = await Promise.race([getFile('world.bin', 10000), late]);
+    const b = await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new Uint32Array(b, 0, 1)[0], h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n;
     const at = (T, [p, l]) => new T(b, o + p, l);
     const undelta = (a, w) => { for (let i = 1; i < a.length; i++) a[i] += i % w ? a[i - 1] : a[i - w]; return a; };
     const q = undelta(at(Uint16Array, h.H), h.nx), wear = undelta(at(Uint8Array, h.wear), h.nx), H = new Float32Array(q.length), W = new Float32Array(q.length); for (let i = 0; i < q.length; i++) { H[i] = h.lo + q[i] * h.st; W[i] = wear[i] / 255; }
