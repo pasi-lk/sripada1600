@@ -103,7 +103,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 <script>
 (function () {
   var no; try { no = sessionStorage.getItem('nocdn'); } catch (e) { }
-  var C = no ? '' : 'https://cdn.jsdelivr.net/gh/pasi-lk/sripada1600@193e253ee5e6/', B = C || './', q = C ? '' : '?v=193e253ee5e6', J = ["ads.js", "audio.js", "baked.js", "bodies.js", "chain.js", "config.js", "content.js", "core.js", "fauna.js", "flora.js", "main.js", "net.js", "play.js", "post.js", "props.js", "sky.js", "talk.js", "terrain.js", "textures.js", "voices.js"], m = { three: B + 'vendor/three.min.js' };
+  var C = no ? '' : 'https://cdn.jsdelivr.net/gh/pasi-lk/sripada1600@dca1a6b76980/', B = C || './', q = C ? '' : '?v=dca1a6b76980', J = ["ads.js", "audio.js", "baked.js", "bodies.js", "chain.js", "config.js", "content.js", "core.js", "fauna.js", "flora.js", "main.js", "net.js", "play.js", "post.js", "props.js", "sky.js", "talk.js", "terrain.js", "textures.js", "voices.js"], m = { three: B + 'vendor/three.min.js' };
   window.__cdn = C; if (!C) J.forEach(function (f) { m['./js/' + f] = './js/' + f + q; });
   function add(t, a, x) { var e = document.createElement(t); for (var k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; document.head.appendChild(e); return e; }
   add('script', { type: 'importmap' }, JSON.stringify({ imports: m }));
