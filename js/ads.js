@@ -19,10 +19,13 @@ export const ads = {
   opening() {
     const h = OPEN[ADS.open?.kind]?.(); if (!h || sessionStorage.getItem('adseen')) return;
     const d = document.createElement('div'); d.id = 'ado'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', tr(['දැන්වීමක්', 'Advertisement']));
-    d.innerHTML = `<div class="aoc"><div class="aot"><span>${esc(tr(['දැන්වීමක්', 'Advertisement']))}</span><button id="aox">${esc(tr(['වහන්න', 'Close']))} ×</button></div>${h}</div>`;
-    const f = d.querySelector('iframe'), msg = e => { if (f && e.source === f.contentWindow && e.data === 'ad-empty') end(); }; addEventListener('message', msg); const key = e => { if (e.key === 'Escape') { e.stopPropagation(); end(); } }, end = () => { d.remove(); removeEventListener('keydown', key, true); removeEventListener('message', msg); try { sessionStorage.setItem('adseen', 1); } catch { } };
+    d.innerHTML = `<div class="aoc"><div class="aot"><span>${esc(tr(['දැන්වීමක්', 'Advertisement']))}</span><b id="aon"></b><button id="aox" hidden>${esc(tr(['වහන්න', 'Close']))} ×</button></div>${h}</div>`;
+    let iv; const f = d.querySelector('iframe'), msg = e => { if (f && e.source === f.contentWindow && e.data === 'ad-empty') end(); }; addEventListener('message', msg); const key = e => { if (e.key === 'Escape') { e.stopPropagation(); if (!d.querySelector('#aox').hidden) end(); } }, end = () => { clearInterval(iv); d.remove(); removeEventListener('keydown', key, true); removeEventListener('message', msg); try { sessionStorage.setItem('adseen', 1); } catch { } };
     const img = d.querySelector('img'); if (img) { d.hidden = true; img.onload = () => { d.hidden = false; }; img.onerror = end; }
     addEventListener('keydown', key, true); document.body.append(d); d.querySelector('#aox').onclick = end;
+    // The close button comes after ADS.open.wait seconds; the wait only runs while the page is being looked at.
+    let left = ADS.open.wait || 0; const tick = () => { d.querySelector('#aon').textContent = left > 0 ? left : ''; d.querySelector('#aox').hidden = left > 0; if (left <= 0) clearInterval(iv); };
+    iv = setInterval(() => { if (document.hidden || d.hidden) return; left--; tick(); }, 1000); tick();
   },
   init(t) { tr = t; try { this.opening(); } catch { } const h = BANNER[ADS.banner]?.(tr); if (!h) return; const d = document.createElement('div'); d.id = 'adb'; d.hidden = true; d.innerHTML = `<small>${esc(tr(['දැන්වීමක්', 'Advertisement']))}</small>${h}`; document.body.append(d); },
   // where: 'load', 'menu', a panel's name, or '' while playing
