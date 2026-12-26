@@ -7,9 +7,24 @@ const own = () => { const o = ADS.own || {}, i = safe(o.img), l = safe(o.link); 
 const sample = tr => `<div class="adt"><b>${esc(tr(['ඔයාගේ දැන්වීම මෙතන', 'Your ad here']))}</b><span>${esc(tr(['Test දැන්වීමක්', 'Test advertisement']))}</span></div>`;
 const BANNER = { test: sample, own };
 const VIDEO = { test: sample, own };
+// The big one shown once when the link is opened. 'house' invites sponsors; 'own' shows ADS.open.img (portrait 4:5 works best).
+const OPEN = {
+  // An ad network's own code, kept in a sandboxed frame: it cannot read the game or send the player to another page by itself. An empty ad closes itself.
+  code: () => { const o = ADS.open, w = o.w || 300, h = o.h || 250; if (!o.html) return ''; const doc = `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden;background:#1b110a}</style><body>${o.html}<script>setTimeout(function(){for(var i=0,a=document.querySelectorAll('iframe,img,a,video,canvas'),n=0;i<a.length;i++)if(a[i].offsetWidth>20&&a[i].offsetHeight>20)n++;parent.postMessage(n?'ad-ok':'ad-empty','*')},7000)<\/script></body>`; return `<div class="aof"><iframe title="${esc(tr(['දැන්වීමක්', 'Advertisement']))}" width="${w}" height="${h}" scrolling="no" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" srcdoc="${esc(doc)}"></iframe></div>`; },
+  own: () => { const o = ADS.open, i = safe(o.img), l = safe(o.link); return i ? `<a ${l ? `href="${l}"` : ''} target="_blank" rel="sponsored noopener"><img src="${i}" alt="${esc(o.name || '')}"></a>` : ''; },
+  house: () => { const o = ADS.open, m = esc(o.mail || ''); return `<div class="aoh"><b>${esc(tr(['ඔයාගේ දැන්වීම මෙතන දාන්න', 'Put your advertisement here']))}</b><strong>${esc(o.count || '')}</strong><p>${esc(tr(['දෙනෙක් මේ ගේම් එක ගහලා', 'people have played this game']))}</p>${m ? `<a href="mailto:${m}?subject=Siripade%201600%20-%20Ad">${esc(tr(['Email එකක් එවන්න', 'Send an email']))}</a><small>${m}</small>` : ''}</div>`; }
+};
 let tr = p => p[0], where = '';
 export const ads = {
-  init(t) { tr = t; const h = BANNER[ADS.banner]?.(tr); if (!h) return; const d = document.createElement('div'); d.id = 'adb'; d.hidden = true; d.innerHTML = `<small>${esc(tr(['දැන්වීමක්', 'Advertisement']))}</small>${h}`; document.body.append(d); },
+  opening() {
+    const h = OPEN[ADS.open?.kind]?.(); if (!h || sessionStorage.getItem('adseen')) return;
+    const d = document.createElement('div'); d.id = 'ado'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', tr(['දැන්වීමක්', 'Advertisement']));
+    d.innerHTML = `<div class="aoc"><div class="aot"><span>${esc(tr(['දැන්වීමක්', 'Advertisement']))}</span><button id="aox">${esc(tr(['වහන්න', 'Close']))} ×</button></div>${h}</div>`;
+    const f = d.querySelector('iframe'), msg = e => { if (f && e.source === f.contentWindow && e.data === 'ad-empty') end(); }; addEventListener('message', msg); const key = e => { if (e.key === 'Escape') { e.stopPropagation(); end(); } }, end = () => { d.remove(); removeEventListener('keydown', key, true); removeEventListener('message', msg); try { sessionStorage.setItem('adseen', 1); } catch { } };
+    const img = d.querySelector('img'); if (img) { d.hidden = true; img.onload = () => { d.hidden = false; }; img.onerror = end; }
+    addEventListener('keydown', key, true); document.body.append(d); d.querySelector('#aox').onclick = end;
+  },
+  init(t) { tr = t; try { this.opening(); } catch { } const h = BANNER[ADS.banner]?.(tr); if (!h) return; const d = document.createElement('div'); d.id = 'adb'; d.hidden = true; d.innerHTML = `<small>${esc(tr(['දැන්වීමක්', 'Advertisement']))}</small>${h}`; document.body.append(d); },
   // where: 'load', 'menu', a panel's name, or '' while playing
   at(w) { where = w; const d = $('#adb'); if (!d) return; const on = ['load', 'menu', 'pause', 'map', 'board'].includes(w) && innerHeight >= 520; d.hidden = !on; document.body.classList.toggle('adon', on); },
   resize() { this.at(where); },
