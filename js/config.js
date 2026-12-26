@@ -1,3 +1,3 @@
 // The publishable key is meant to be public: the database only lets it call the leaderboard functions.
 export const BOARD = { url: 'https://fxyniuqduahntqmdgthz.supabase.co', key: 'sb_publishable_Ms0f6yQCnQKiS9SG1ELysw_yuaPxm1Q' };
-export const ADS = { banner: '', video: '', secs: 10, own: null, open: {"kind": "code", "w": 300, "h": 250, "html": "<script>\n  atOptions = {\n    'key' : '2d1db5fb6b9ea0ed81a1e17c8f005b2e',\n    'format' : 'iframe',\n    'height' : 250,\n    'width' : 300,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/2d1db5fb6b9ea0ed81a1e17c8f005b2e\"></script>"} };
+export const ADS = { banner: '', video: '', secs: 10, own: null, open: { kind: 'code', w: 300, h: 250, src: 'adframe.html' } };
