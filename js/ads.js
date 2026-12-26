@@ -19,7 +19,7 @@ export const ads = {
   opening() {
     const h = OPEN[ADS.open?.kind]?.(); if (!h || sessionStorage.getItem('adseen')) return;
     const d = document.createElement('div'); d.id = 'ado'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', tr(['දැන්වීමක්', 'Advertisement']));
-    d.innerHTML = `<div class="aoc"><div class="aot"><span>${esc(tr(['දැන්වීමක්', 'Advertisement']))}</span><b id="aon"></b><button id="aox" hidden>${esc(tr(['වහන්න', 'Close']))} ×</button></div>${h}</div>`;
+    d.innerHTML = `<div class="aoc"><div class="aot"><span>${esc(tr(['දැන්වීමක්', 'Advertisement']))}<em>${esc(tr(['(මේ ad එක විතරයි. ඊට පස්සේ ads නෑ)', '(Only this one. No more ads after it)']))}</em></span><b id="aon"></b><button id="aox" hidden>${esc(tr(['වහන්න', 'Close']))} ×</button></div>${h}</div>`;
     let iv; const f = d.querySelector('iframe'), msg = e => { if (f && e.source === f.contentWindow && e.data === 'ad-empty') end(); }; addEventListener('message', msg); const key = e => { if (e.key === 'Escape') { e.stopPropagation(); if (!d.querySelector('#aox').hidden) end(); } }, end = () => { clearInterval(iv); d.remove(); removeEventListener('keydown', key, true); removeEventListener('message', msg); try { sessionStorage.setItem('adseen', 1); } catch { } };
     const img = d.querySelector('img'); if (img) { d.hidden = true; img.onload = () => { d.hidden = false; }; img.onerror = end; }
     addEventListener('keydown', key, true); document.body.append(d); d.querySelector('#aox').onclick = end;
