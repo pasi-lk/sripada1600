@@ -27,7 +27,7 @@ export const ads = {
     let left = ADS.open.wait || 0; const tick = () => { d.querySelector('#aon').textContent = left > 0 ? left : ''; d.querySelector('#aox').hidden = left > 0; if (left <= 0) clearInterval(iv); };
     iv = setInterval(() => { if (document.hidden || d.hidden) return; left--; tick(); }, 1000); tick();
   },
-  init(t) { tr = t; try { this.opening(); } catch { } const h = BANNER[ADS.banner]?.(tr); if (!h) return; const d = document.createElement('div'); d.id = 'adb'; d.hidden = true; d.innerHTML = `<small>${esc(tr(['දැන්වීමක්', 'Advertisement']))}</small>${h}`; document.body.append(d); },
+  init(t) { tr = t; try { this.opening(); } catch { } const A = $('#bAd'); if (A && safe(ADS.link)) { A.href = ADS.link; A.hidden = false; } const h = BANNER[ADS.banner]?.(tr); if (!h) return; const d = document.createElement('div'); d.id = 'adb'; d.hidden = true; d.innerHTML = `<small>${esc(tr(['දැන්වීමක්', 'Advertisement']))}</small>${h}`; document.body.append(d); },
   // where: 'load', 'menu', a panel's name, or '' while playing
   at(w) { where = w; const d = $('#adb'); if (!d) return; const on = ['load', 'menu', 'pause', 'map', 'board'].includes(w) && innerHeight >= 520; d.hidden = !on; document.body.classList.toggle('adon', on); },
   resize() { this.at(where); },
