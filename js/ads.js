@@ -27,7 +27,20 @@ export const ads = {
     let left = ADS.open.wait || 0; const tick = () => { d.querySelector('#aon').textContent = left > 0 ? left : ''; d.querySelector('#aox').hidden = left > 0; if (left <= 0) clearInterval(iv); };
     iv = setInterval(() => { if (document.hidden || d.hidden) return; left--; tick(); }, 1000); tick();
   },
-  init(t) { tr = t; try { this.opening(); } catch { } const A = $('#bAd'); if (A && safe(ADS.link)) { A.href = ADS.link; A.hidden = false; } const h = BANNER[ADS.banner]?.(tr); if (!h) return; const d = document.createElement('div'); d.id = 'adb'; d.hidden = true; d.innerHTML = `<small>${esc(tr(['දැන්වීමක්', 'Advertisement']))}</small>${h}`; document.body.append(d); },
+  // Three questions first; the WhatsApp chat opens only when all are answered. Nothing is stored: the answers go into the message.
+  ask(back) {
+    if ($('#adq')) return; const d = document.createElement('div'); d.id = 'adq'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'aqh');
+    const G = [['a2', ['2. දැන්වීමෙන් ඕන මොකක්ද?', '2. What do you want from it?'], [['නම ප්‍රසිද්ධ කරගන්න', 'Make our name known'], ['Calls / messages ගන්න', 'Get calls / messages'], ['දෙයක් විකුණන්න', 'Sell something']]], ['a3', ['3. කොච්චර කාලයක් දාන්නද?', '3. For how long?'], [['සතියක්', 'One week'], ['සති දෙකක්', 'Two weeks'], ['මාසයක්', 'One month'], ['තාම හිතුවේ නෑ', 'Not sure yet']]]];
+    d.innerHTML = `<form novalidate><h2 id="aqh">${esc(tr(['ඔබේ දැන්වීම මෙතනට', 'Advertise here']))}</h2><label>${esc(tr(['1. ඔබේ business එක මොකක්ද?', '1. What is your business?']))}<input type="text" name="a1" maxlength="80" autocomplete="organization" placeholder="${esc(tr(['නම සහ වර්ගය', 'Name and type']))}"></label>${G.map(([n, q, o]) => `<fieldset><legend>${esc(tr(q))}</legend><div class="op">${o.map(x => `<label><input type="radio" name="${n}" value="${esc(x[0])}"><span>${esc(tr(x))}</span></label>`).join('')}</div></fieldset>`).join('')}<p role="alert"></p><div class="ac"><button type="submit">${esc(tr(['WhatsApp එකෙන් යවන්න', 'Send on WhatsApp']))}</button><button type="button">${esc(tr(['ආපහු', 'Back']))}</button></div></form>`;
+    const f = d.querySelector('form'), er = d.querySelector('[role=alert]'), end = () => { d.remove(); back?.focus(); };
+    for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => { e.stopPropagation(); if (k === 'keydown' && e.key === 'Escape') end(); });
+    f.querySelector('[type=button]').onclick = end; f.oninput = () => { er.textContent = ''; };
+    f.onsubmit = e => { e.preventDefault(); const v = n => (f.elements[n].value || '').trim(), a = [v('a1'), v('a2'), v('a3')];
+      if (a[0].length < 2 || !a[1] || !a[2]) { er.textContent = tr(['ප්‍රශ්න තුනටම උත්තර දෙන්න', 'Please answer all three questions']); if (a[0].length < 2) f.elements.a1.focus(); return; }
+      const m = `"සිරිපාදේ 1600" ගේම් එකේ දැන්වීමක් ගැන\n\nBusiness එක: ${a[0]}\nඕන දේ: ${a[1]}\nකාලය: ${a[2]}`, l = document.createElement('a'); l.href = `https://wa.me/${ADS.wa}?text=${encodeURIComponent(m)}`; l.target = '_blank'; l.rel = 'noopener noreferrer'; document.body.append(l); l.click(); l.remove(); end(); };
+    document.body.append(d); f.elements.a1.focus({ preventScroll: true });
+  },
+  init(t) { tr = t; try { this.opening(); } catch { } const A = $('#bAd'); if (A && ADS.wa) { A.hidden = false; A.onclick = () => this.ask(A); } const h = BANNER[ADS.banner]?.(tr); if (!h) return; const d = document.createElement('div'); d.id = 'adb'; d.hidden = true; d.innerHTML = `<small>${esc(tr(['දැන්වීමක්', 'Advertisement']))}</small>${h}`; document.body.append(d); },
   // where: 'load', 'menu', a panel's name, or '' while playing
   at(w) { where = w; const d = $('#adb'); if (!d) return; const on = ['load', 'menu', 'pause', 'map', 'board'].includes(w) && innerHeight >= 520; d.hidden = !on; document.body.classList.toggle('adon', on); },
   resize() { this.at(where); },
