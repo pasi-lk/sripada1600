@@ -1,6 +1,6 @@
 <!doctype html><html lang="si"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ad test</title><style>body{margin:0;min-height:100vh;background:linear-gradient(#10182b,#3a2a1c);color:#f3e6c8;font:17px/1.6 system-ui,sans-serif;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:20px;box-sizing:border-box}a{display:block;padding:14px;border-radius:12px;background:#c8902f;color:#1b110a;text-align:center;text-decoration:none;font-weight:700}iframe{position:fixed;top:0;left:0;width:100%;height:230px;border:0}</style><body>
 <div><b id="s"></b><br>තත්පර 30ක් විතර ඉන්න. Ad එකක් ආවොත් screenshot එකක් ගන්න. Ad එක ඔබන්න එපා.</div>
-<a href="?m=1">1 · ආරක්ෂිත විදිය</a><a href="?m=2">2 · කෙලින්ම දාන විදිය</a>
+<a href="?m=3">3 · මැද විදිය</a>
 <script>var m=new URLSearchParams(location.search).get('m');document.getElementById('s').textContent=m?'Test '+m+' දුවනවා':'පහළින් එකක් තෝරන්න';
-if(m==='1'){var f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');f.src='adbar.html';document.body.appendChild(f)}
+if(m==='1'||m==='3'){var f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox'+(m==='3'?' allow-same-origin':''));f.src='adbar.html';document.body.appendChild(f)}
 if(m==='2'){var s=document.createElement('script');s.dataset.cfasync='false';s.src='https://bauval.org/14/b079aeafdf0e402ad875ecdccd2d4ca4';document.body.appendChild(s)}</script></body></html>
