@@ -176,6 +176,31 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 })();
 </script>
 <script>addEventListener('error',function(e){var l=document.getElementById('lt');if(l&&document.getElementById('load').style.opacity!=='0')l.textContent='Error: '+(e.message||'a game file did not load. Check the connection and reload.')},true)</script>
+<style>#sbp{position:fixed;top:calc(env(safe-area-inset-top) + 212px);left:50%;transform:translateX(-50%);z-index:12;width:min(360px,94vw);opacity:0;pointer-events:none}#sbp.on{opacity:1}#sbp.on iframe{pointer-events:auto}#sbp span{position:absolute;top:-17px;right:8px;font-size:12px;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000}#sbp iframe{color-scheme:light;background:none;display:block;width:100%;height:150px;border:0}</style>
+<script>
+/* Small ad while walking, on upright phones and larger screens. Never during story scenes, prayer, chains, menus or panels; 30 seconds at most, then a 3 minute break. */
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, box, seen = 0, gone = 0, walk = 0, next = 20, H = 150;
+  function vis(e) { if (!e || e.hidden) return false; var c = getComputedStyle(e); return c.display !== 'none' && c.visibility !== 'hidden' && +c.opacity > .05; }
+  function stop(rest) { if (box) box.remove(); box = null; seen = gone = 0; if (rest) { walk = 0; next = rest; } }
+  function drawn(f) {
+    var h = 0; try { var D = f.contentDocument, R = D.documentElement;
+      for (var y = 6; y < H; y += 12) for (var k = 1; k < 5; k++) { var e = D.elementFromPoint(R.clientWidth * k / 5, y); if (e && e !== R && e !== D.body) h = y + 6; }
+    } catch (e) { } return h;
+  }
+  setInterval(function () {
+    var hud = $('hud'), ok = vis(hud) && !hud.classList.contains('cine') && $('pan').hidden && $('menu').hidden && !vis($('chn')) && !document.querySelector('#fade.on') && !document.hidden && innerHeight >= 640;
+    if (!ok) return stop(seen ? 180 : 0);
+    walk += .5; if (!box) {
+      if (walk < next) return;
+      box = document.createElement('div'); box.id = 'sbp'; box.innerHTML = '<span>දැන්වීමක්</span><iframe title="දැන්වීමක්" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="adplay.html"></iframe>'; document.body.appendChild(box); return;
+    }
+    var f = box.querySelector('iframe'), h = drawn(f);
+    if (h) { seen += .5; gone = 0; f.style.height = Math.min(H, h + 8) + 'px'; } else if (seen && ++gone > 4) return stop(180);
+    box.classList.toggle('on', h > 0); if (seen >= 30) stop(180);
+  }, 500);
+})();
+</script>
 <script>__boot()</script>
 </body>
 </html>
