@@ -165,7 +165,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 <script>
 (function () {
   var no; try { no = sessionStorage.getItem('nocdn'); } catch (e) { }
-  var C = no ? '' : 'https://cdn.jsdelivr.net/gh/pasi-lk/sripada1600@5578967b511a/', B = C || './', q = C ? '' : '?v=5578967b511a', T = B + 'vendor/three.min.js', A = B + 'app.min.js' + q;
+  var C = no ? '' : 'https://cdn.jsdelivr.net/gh/pasi-lk/sripada1600@a535b9439a12/', B = C || './', q = C ? '' : '?v=a535b9439a12', T = B + 'vendor/three.min.js', E = 1; try { if (/^#(eratna|erathna|kuruwita)/i.test(location.hash)) { localStorage.setItem('sripada.pare', 2); history.replaceState(null, '', location.pathname + location.search); } E = localStorage.getItem('sripada.pare') === '2' ? 2 : 1; } catch (e) { }
+  var A = B + (E === 2 ? 'app2.min.js' : 'app.min.js') + q; window.__pare = E;
   window.__cdn = C;
   function add(t, a, x) { var e = document.createElement(t); for (var k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; document.head.appendChild(e); return e; }
   add('script', { type: 'importmap' }, JSON.stringify({ imports: { three: T } }));
@@ -189,7 +190,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
     } catch (e) { } return h;
   }
   setInterval(function () {
-    var hud = $('hud'), ok = vis(hud) && !hud.classList.contains('cine') && $('pan').hidden && $('menu').hidden && !vis($('chn')) && !document.querySelector('#fade.on') && !document.hidden && innerHeight >= 640;
+    var hud = $('hud'), ok = vis(hud) && !hud.classList.contains('cine') && $('pan').hidden && $('menu').hidden && !vis($('chn')) && !vis($('bal')) && !document.querySelector('#fade.on') && !document.hidden && innerHeight >= 640;
     if (!ok) return stop(seen ? 180 : 0);
     walk += .5; if (!box) {
       if (walk < next) return;
@@ -199,6 +200,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
     if (h) { seen += .5; gone = 0; f.style.height = Math.min(H, h + 8) + 'px'; } else if (seen && ++gone > 4) return stop(180);
     box.classList.toggle('on', h > 0); if (seen >= 30) stop(180);
   }, 500);
+})();
+</script>
+<style>#rt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(460px,100%);margin:0 0 12px}#rt button{position:relative;text-align:left;padding:9px 12px;min-height:62px;border-radius:12px;border:2px solid #f4e6c64d;background:#1b110ab8;color:var(--cream);line-height:1.2;font:inherit}#rt b{display:block;font-size:18px;font-weight:700}#rt small{font-size:14px;opacity:.88}#rt .on{border-color:var(--lamp);background:#7a4a12d9}#rt em{position:absolute;right:8px;top:-9px;font-style:normal;font-size:13px;font-weight:700;background:#a32c14;color:#fff3dc;padding:1px 9px;border-radius:9px}</style>
+<script>
+/* Two ways up the same mountain. Only the chosen one is loaded. */
+(function () {
+  var m = document.getElementById('menu'), p = m && m.querySelector('.pri'); if (!p) return; var si = true; try { si = (JSON.parse(localStorage.getItem('sripada1600.settings')) || {}).lang !== 'en'; } catch (e) { }
+  var d = document.createElement('div'); d.id = 'rt'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', si ? 'පාර තෝරන්න' : 'Choose your path');
+  d.innerHTML = [[1, 'පලාබද්දල පාර', 'Palabaddala path', 'පුංචිරාලගේ බාරය', 'Punchirala’s vow'], [2, 'එරත්න පාර', 'Erathna path', 'දිංගිරාලගේ රෑ ගමන', 'Dingirala’s night climb']].map(function (r) { return '<button data-r="' + r[0] + '" aria-pressed="' + (window.__pare === r[0]) + '" class="' + (window.__pare === r[0] ? 'on' : '') + '">' + (r[0] === 2 ? '<em>' + (si ? 'අලුත්' : 'New') + '</em>' : '') + '<b>' + (si ? r[1] : r[2]) + '</b><small>' + (si ? r[3] : r[4]) + '</small></button>'; }).join('');
+  p.parentNode.insertBefore(d, p);
+  d.onclick = function (e) { var b = e.target.closest('button'); if (!b || +b.dataset.r === window.__pare) return; try { localStorage.setItem('sripada.pare', b.dataset.r); } catch (x) { } d.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); location.reload(); };
 })();
 </script>
 <script>__boot()</script>
